@@ -32,6 +32,13 @@ jobs:
           out=$(timeout 120 ./dist/Odysseus/Odysseus.exe -c "import mcp.server.stdio; print('child-ok')")
           echo "$out"
           echo "$out" | grep -q child-ok
+      - name: Check the packaged app can start up
+        shell: bash
+        run: |
+          if ! timeout 300 ./dist/Odysseus/Odysseus.exe -c "import os, app; print('app-ok', flush=True); os._exit(0)" > start.log 2>&1 || ! grep -q app-ok start.log; then
+            echo "::error title=Startup log::$(tail -n 40 start.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: Odysseus-Setup

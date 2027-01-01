@@ -67,13 +67,14 @@ $dataArgs = @(
     "--add-data", "ACKNOWLEDGMENTS.md;.",
     "--add-data", "static;static",
     "--add-data", "scripts;scripts",
+    "--add-data", "src;src",
     "--add-data", "mcp_servers;mcp_servers",
     "--add-data", "services/hwfit/data;services/hwfit/data",
     "--add-data", "config;config",
     "--add-data", ".env.example;.env.example"
 )
 
-& $pyExe -m PyInstaller --noconfirm --clean --onedir --noconsole --icon=static/icon.ico --name Odysseus @dataArgs launcher.py
+& $pyExe -m PyInstaller --noconfirm --clean --onedir --noconsole --icon=static/icon.ico --name Odysseus --collect-submodules mcp --collect-submodules src @dataArgs launcher.py
 if ($LASTEXITCODE -ne 0) { Fail "PyInstaller build failed." }
 
 Write-Host ""

@@ -23,6 +23,12 @@ if __name__ == "__main__":
     import multiprocessing
     multiprocessing.freeze_support()
 
+    # Must run before the splash screen and the app imports.
+    if getattr(sys, "frozen", False):
+        from frozen_child import run_if_child
+        if run_if_child(sys.argv):
+            sys.exit(0)
+
 # Define a dummy NullWriter to suppress standard stream crashes (isatty etc.) in GUI mode
 class NullWriter:
     def write(self, text):
